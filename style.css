@@ -1,0 +1,75 @@
+body, #personal_card {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    background-color: #EFF1F3;
+}
+
+h1, h2, p, li {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+h1, h2 {
+    color: #223843;
+}
+
+p, li {
+    color: #210D08;
+}
+
+a {
+    color: #4B7D95;
+}
+
+#left_part, #right_part {
+    padding: 1%;
+}
+
+#left_part {
+    flex-basis: 50%;
+    order: 1;
+}
+
+#right_part {
+    order: 2;
+}
+
+#personal_card {
+    margin: 0;
+    padding: 0;
+    gap: 0%;
+}
+
+#picture {
+    flex-basis: 45%;
+    order: 1;
+}
+
+#contact {
+    flex-grow: 10;
+    order: 2;
+}
+
+#last_site_update {
+    font-size: small;
+}
+
+#profile_picture {
+    height: 100%;
+    width: 100%;
+}
+
+#disclaimer_message {
+    color: red;
+}
+
+.job {
+    font-style: italic;
+}
+
+@media all and (max-width: 600px) {
+    body {
+        flex-direction: column;
+    }
+}
