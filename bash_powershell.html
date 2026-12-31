@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bash → PowerShell Translation Cheatsheet</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-canvas: #0b0f17;
+      --bg-surface: #111827;
+      --bg-elevated: #182234;
+      --bg-code-bash: #0d1a14;
+      --bg-code-ps: #0c1929;
+      --bg-hover: #1d293e;
+      --border-subtle: #223049;
+      --border-strong: #314568;
+      --text-primary: #e6edf7;
+      --text-secondary: #9fb0c9;
+      --text-muted: #6e82a0;
+      --bash-accent: #34d399;
+      --bash-border: rgba(52, 211, 153, 0.28);
+      --bash-badge: rgba(52, 211, 153, 0.13);
+      --ps-accent: #60a5fa;
+      --ps-border: rgba(96, 165, 250, 0.3);
+      --ps-badge: rgba(96, 165, 250, 0.14);
+      --warn-accent: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.11);
+      --warn-border: rgba(251, 191, 36, 0.32);
+      --ps7-accent: #c084fc;
+      --ps7-bg: rgba(192, 132, 252, 0.13);
+      --alias-accent: #38bdf8;
+      --alias-bg: rgba(56, 189, 248, 0.12);
+      --highlight-bg: rgba(250, 204, 21, 0.28);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 8px 26px rgba(0, 0, 0, 0.38);
+      --font-sans: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg-canvas: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-elevated: #eef3fa;
+      --bg-code-bash: #f0fdf6;
+      --bg-code-ps: #eff6ff;
+      --bg-hover: #f5f8fd;
+      --border-subtle: #d8e2ef;
+      --border-strong: #b9cadf;
+      --text-primary: #0f172a;
+      --text-secondary: #3b4c66;
+      --text-muted: #64748b;
+      --bash-accent: #059669;
+      --bash-border: rgba(5, 150, 105, 0.3);
+      --bash-badge: rgba(5, 150, 105, 0.1);
+      --ps-accent: #2563eb;
+      --ps-border: rgba(37, 99, 235, 0.28);
+      --ps-badge: rgba(37, 99, 235, 0.1);
+      --warn-accent: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --ps7-accent: #7e22ce;
+      --ps7-bg: #f3e8ff;
+      --alias-accent: #0369a1;
+      --alias-bg: #e0f2fe;
+      --highlight-bg: rgba(250, 204, 21, 0.55);
+      --shadow-sm: 0 1px 4px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header / Hero */
+    .hero {
+      background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-canvas) 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 2rem 1.5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .brand-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .shell-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .shell-pill.bash {
+      background: var(--bash-badge);
+      color: var(--bash-accent);
+      border: 1px solid var(--bash-border);
+    }
+
+    .shell-pill.ps {
+      background: var(--ps-badge);
+      color: var(--ps-accent);
+      border: 1px solid var(--ps-border);
+    }
+
+    .arrow-sep {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    h1 {
+      font-size: clamp(1.55rem, 2.6vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 760px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn[aria-pressed="true"] {
+      border-color: var(--ps-accent);
+      background: var(--ps-badge);
+      color: var(--ps-accent);
+    }
+
+    /* Paradigm Shift Cards */
+    .mental-model-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .model-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .model-card-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ps-accent);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .model-card-title.warn {
+      color: var(--warn-accent);
+    }
+
+    .model-card p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    .model-card code {
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      background: var(--bg-elevated);
+      padding: 0.1rem 0.34rem;
+      border-radius: 4px;
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    /* Sticky Controls Bar */
+    .controls-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.85rem 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 320px;
+      max-width: 520px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 0.92rem;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 0.58rem 4.4rem 0.58rem 2.35rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #searchInput:focus {
+      border-color: var(--ps-accent);
+      box-shadow: 0 0 0 3px var(--ps-badge);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 0.6rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.12rem 0.42rem;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      display: none;
+    }
+
+    .clear-btn.visible {
+      display: inline-block;
+    }
+
+    .clear-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+
+    .stats-label {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 0.42rem;
+      flex-wrap: wrap;
+      margin-top: 0.7rem;
+    }
+
+    .pill-btn {
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .pill-btn.active {
+      background: var(--ps-accent);
+      border-color: var(--ps-accent);
+      color: #ffffff;
+    }
+
+    .pill-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      opacity: 0.82;
+    }
+
+    /* Main Content */
+    main {
+      padding: 1.5rem 1.5rem 3.5rem;
+    }
+
+    .category-section {
+      margin-bottom: 2.2rem;
+      scroll-margin-top: 8.5rem;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .category-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .category-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .category-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Command Table / Grid */
+    .cmd-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .cmd-row {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      display: grid;
+      grid-template-columns: minmax(185px, 1.05fr) minmax(240px, 1.45fr) minmax(290px, 1.95fr);
+      gap: 0.9rem;
+      align-items: start;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.14s ease;
+    }
+
+    .cmd-row:hover {
+      border-color: var(--border-strong);
+    }
+
+    .cmd-row.gotcha-row {
+      border-left: 3px solid var(--warn-accent);
+    }
+
+    .cmd-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .cmd-task {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .cmd-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 0.1rem 0.42rem;
+      border-radius: 4px;
+      letter-spacing: 0.01em;
+    }
+
+    .tag-gotcha {
+      background: var(--warn-bg);
+      color: var(--warn-accent);
+      border: 1px solid var(--warn-border);
+    }
+
+    .tag-ps7 {
+      background: var(--ps7-bg);
+      color: var(--ps7-accent);
+    }
+
+    .tag-alias {
+      background: var(--alias-bg);
+      color: var(--alias-accent);
+    }
+
+    .code-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      min-width: 0;
+    }
+
+    .code-box {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.52rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      line-height: 1.48;
+      overflow-x: auto;
+    }
+
+    .code-box.bash-box {
+      background: var(--bg-code-bash);
+      border: 1px solid var(--bash-border);
+    }
+
+    .code-box.ps-box {
+      background: var(--bg-code-ps);
+      border: 1px solid var(--ps-border);
+    }
+
+    .code-prefix {
+      user-select: none;
+      font-weight: 700;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .bash-box .code-prefix {
+      color: var(--bash-accent);
+    }
+
+    .ps-box .code-prefix {
+      color: var(--ps-accent);
+    }
+
+    .code-text {
+      flex: 1;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-primary);
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      border-radius: 4px;
+      padding: 0.16rem 0.45rem;
+      font-family: var(--font-sans);
+      font-size: 0.71rem;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0.78;
+      transition: opacity 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+
+    .code-box:hover .copy-btn,
+    .copy-btn:focus {
+      opacity: 1;
+    }
+
+    .copy-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .copy-btn.copied {
+      background: var(--bash-badge);
+      border-color: var(--bash-accent);
+      color: var(--bash-accent);
+      opacity: 1;
+    }
+
+    .short-form {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .short-form code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--alias-accent);
+      background: var(--alias-bg);
+      padding: 0.08rem 0.38rem;
+      border-radius: 4px;
+    }
+
+    .cmd-note {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .cmd-note code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      background: var(--bg-elevated);
+      padding: 0.06rem 0.3rem;
+      border-radius: 3px;
+      border: 1px solid var(--border-subtle);
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    /* Compact Mode */
+    body.compact-mode .cmd-note,
+    body.compact-mode .short-form {
+      display: none;
+    }
+
+    body.compact-mode .cmd-row {
+      padding: 0.55rem 0.8rem;
+      align-items: center;
+    }
+
+    mark {
+      background: var(--highlight-bg);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    /* Reference Grids at Bottom */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1rem;
+    }
+
+    .ref-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ref-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .mini-table th,
+    .mini-table td {
+      text-align: left;
+      padding: 0.42rem 0.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    .mini-table th {
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mini-table code {
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+    }
+
+    .mini-bash {
+      color: var(--bash-accent);
+    }
+
+    .mini-ps {
+      color: var(--ps-accent);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.4rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .cmd-row {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+      }
+      .filter-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 0.35rem;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-strong) transparent;
+      }
+      .filter-pills::-webkit-scrollbar {
+        height: 5px;
+      }
+      .filter-pills::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .filter-pills::-webkit-scrollbar-thumb {
+        background: var(--border-strong);
+        border-radius: 999px;
+      }
+      .pill-btn {
+        flex-shrink: 0;
+      }
+      .category-section {
+        scroll-margin-top: 6.5rem;
+      }
+    }
+
+    /* Print-friendly layout */
+    @media print {
+      .controls-wrap,
+      .header-actions,
+      .copy-btn {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .hero {
+        padding: 0.75rem 0;
+        background: none;
+      }
+      .cmd-row,
+      .model-card,
+      .ref-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border-color: #cbd5e1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-pills">
+            <span class="shell-pill bash">$ bash / zsh</span>
+            <span class="arrow-sep">→</span>
+            <span class="shell-pill ps">PS&gt; PowerShell 5.1 &amp; 7+</span>
+          </div>
+          <h1>Translating Bash Commands to PowerShell</h1>
+          <p class="subtitle">
+            Practical command-by-command reference for rewriting everyday Linux/macOS shell workflows in idiomatic PowerShell — with short interactive aliases, pipeline patterns, and Windows gotchas.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button id="compactToggle" class="btn" type="button" aria-pressed="false" title="Toggle notes and shorthand aliases">
+            Compact View
+          </button>
+          <button id="themeToggle" class="btn" type="button" title="Switch dark/light theme">
+            Light Theme
+          </button>
+          <button id="printBtn" class="btn" type="button" title="Print or save as PDF">
+            Print / PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="mental-model-grid">
+        <div class="model-card">
+          <div class="model-card-title">1. Text Streams → Object Pipelines</div>
+          <p>
+            Bash pipes raw text lines parsed with <code>awk</code>/<code>cut</code>/<code>sed</code>. PowerShell pipes structured <strong>.NET objects</strong>: filter with <code>Where-Object</code> (<code>?</code>), pick properties with <code>Select-Object</code>, and inspect any object via <code>| Get-Member</code> (<code>gm</code>).
+          </p>
+        </div>
+        <div class="model-card">
+          <div class="model-card-title">2. Built-in Discovery Trio</div>
+          <p>
+            Forget memorizing every flag: run <code>Get-Command *port*</code> (<code>gcm</code>) to find commands, <code>Get-Help Cmdlet -Examples</code> for recipes, and <code>Cmd | Get-Member</code> to list every property and method on the output.
+          </p>
+        </div>
+        <div class="model-card">
+          <div class="model-card-title warn">3. Watch Out for Built-in Aliases!</div>
+          <p>
+            In Windows PowerShell 5.1, <code>curl</code>, <code>wget</code>, <code>rm</code>, <code>diff</code>, <code>sort</code>, and <code>sc</code> are aliases for PowerShell cmdlets with <em>different flags</em>. Append <code>.exe</code> (e.g. <code>curl.exe</code>, <code>tar.exe</code>, <code>where.exe</code>) to invoke the real binary.
+          </p>
+        </div>
+        <div class="model-card">
+          <div class="model-card-title warn">4. Quoting, Escapes &amp; Operators</div>
+          <p>
+            Escape character is backtick <code>`</code> (not <code>\</code> — backslash is a path separator!). Comparison uses <code>-eq</code>, <code>-ne</code>, <code>-gt</code>, <code>-lt</code> because <code>&gt;</code> always redirects files.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls-wrap">
+    <div class="container">
+      <div class="controls-row">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">&#128269;</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search Bash (grep, lsof, sed, xargs), PowerShell (Select-String, irm), or task..."
+            autocomplete="off"
+            aria-label="Filter commands"
+          />
+          <div class="search-kbd">
+            <button id="clearSearch" class="clear-btn" type="button" title="Clear search">&#10005;</button>
+            <kbd>/</kbd>
+          </div>
+        </div>
+        <div id="statsLabel" class="stats-label">Showing all commands</div>
+      </div>
+      <div id="filterPills" class="filter-pills" role="tablist" aria-label="Command categories"></div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div id="categoriesContainer"></div>
+
+    <div id="emptyState" class="empty-state">
+      <p><strong>No matching commands found.</strong> Try searching for a Bash tool (<code>awk</code>, <code>netstat</code>, <code>chmod</code>), a PowerShell cmdlet, or click <strong>All</strong>.</p>
+    </div>
+
+    <section class="category-section" id="quick-reference">
+      <div class="category-header">
+        <h2 class="category-title">Quick Reference: Operators, Variables &amp; Classic Traps</h2>
+        <span class="category-desc">Side-by-side syntax rules that trip up Bash users most frequently</span>
+      </div>
+
+      <div class="ref-grid">
+        <div class="ref-card">
+          <h3>Comparison &amp; Logical Operators</h3>
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Meaning</th>
+                <th>Bash <code>[[ ... ]]</code></th>
+                <th>PowerShell</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Equal / Not equal</td>
+                <td><code class="mini-bash">==</code> / <code class="mini-bash">!=</code></td>
+                <td><code class="mini-ps">-eq</code> / <code class="mini-ps">-ne</code> (case-insensitive; <code class="mini-ps">-ceq</code> for exact)</td>
+              </tr>
+              <tr>
+                <td>Greater / Less than</td>
+                <td><code class="mini-bash">-gt</code>, <code class="mini-bash">-ge</code>, <code class="mini-bash">-lt</code>, <code class="mini-bash">-le</code></td>
+                <td><code class="mini-ps">-gt</code>, <code class="mini-ps">-ge</code>, <code class="mini-ps">-lt</code>, <code class="mini-ps">-le</code> (never <code class="mini-ps">&gt;</code> or <code class="mini-ps">&lt;</code>!)</td>
+              </tr>
+              <tr>
+                <td>Wildcard / Glob match</td>
+                <td><code class="mini-bash">[[ $s == *.log ]]</code></td>
+                <td><code class="mini-ps">$s -like '*.log'</code> / <code class="mini-ps">-notlike</code></td>
+              </tr>
+              <tr>
+                <td>Regex match</td>
+                <td><code class="mini-bash">[[ $s =~ ^[0-9]+$ ]]</code></td>
+                <td><code class="mini-ps">$s -match '^\d+$'</code> (captures in <code class="mini-ps">$Matches</code>)</td>
+              </tr>
+              <tr>
+                <td>Membership check</td>
+                <td>Case/loop</td>
+                <td><code class="mini-ps">'prod' -in @('dev','prod')</code> / <code class="mini-ps">-notin</code></td>
+              </tr>
+              <tr>
+                <td>Boolean logic</td>
+                <td><code class="mini-bash">&amp;&amp;</code>, <code class="mini-bash">||</code>, <code class="mini-bash">!</code></td>
+                <td><code class="mini-ps">-and</code>, <code class="mini-ps">-or</code>, <code class="mini-ps">-not</code> (or <code class="mini-ps">!</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ref-card">
+          <h3>Special &amp; Automatic Variables</h3>
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Concept</th>
+                <th>Bash</th>
+                <th>PowerShell</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Current pipeline item</td>
+                <td><code>xargs -I{}</code> / <code>$0</code></td>
+                <td><code class="mini-ps">$_</code> or <code class="mini-ps">$PSItem</code></td>
+              </tr>
+              <tr>
+                <td>Exit code of native binary</td>
+                <td><code class="mini-bash">$?</code> (0 = success)</td>
+                <td><code class="mini-ps">$LASTEXITCODE</code> (int) vs <code class="mini-ps">$?</code> (<code class="mini-ps">$true</code>/<code class="mini-ps">$false</code>)</td>
+              </tr>
+              <tr>
+                <td>Script directory</td>
+                <td><code class="mini-bash">$(dirname "$0")</code></td>
+                <td><code class="mini-ps">$PSScriptRoot</code> (file path: <code class="mini-ps">$PSCommandPath</code>)</td>
+              </tr>
+              <tr>
+                <td>All unbound arguments</td>
+                <td><code class="mini-bash">"$@"</code> / <code class="mini-bash">$#</code></td>
+                <td><code class="mini-ps">@args</code> (splat) / <code class="mini-ps">$args.Count</code></td>
+              </tr>
+              <tr>
+                <td>Current PID / Home / Startup</td>
+                <td><code class="mini-bash">$$</code> / <code class="mini-bash">$HOME</code> / <code class="mini-bash">~/.bashrc</code></td>
+                <td><code class="mini-ps">$PID</code> / <code class="mini-ps">$HOME</code> / <code class="mini-ps">$PROFILE</code></td>
+              </tr>
+              <tr>
+                <td>Null / Empty discard</td>
+                <td><code class="mini-bash">/dev/null</code></td>
+                <td><code class="mini-ps">$null</code> (e.g. <code class="mini-ps">$null = cmd</code> or <code class="mini-ps">cmd *&gt; $null</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Standalone offline HTML cheatsheet &bull; Covers Windows PowerShell 5.1 &amp; Cross-Platform PowerShell 7+ &bull; Press <kbd>/</kbd> to search
+    </div>
+  </footer>
+
+  <script>
+    const CATEGORIES = [
+      {
+        id: "nav",
+        name: "Navigation & Listing",
+        desc: "Moving around directories, inspecting paths, and listing files",
+        items: [
+          {
+            task: "Print working directory",
+            bash: "pwd",
+            ps: "Get-Location",
+            short: "pwd  # or $PWD.Path (plain string)",
+            note: "Get-Location returns a PathInfo object; use $PWD.Path when passing a raw string to .NET methods."
+          },
+          {
+            task: "Change directory / Jump back",
+            bash: "cd /var/log && cd -",
+            ps: "Push-Location C:\\logs; Pop-Location",
+            short: "pushd C:\\logs; popd  # 'cd -' works in PS 7+",
+            tags: ["ps7"],
+            note: "pushd/popd works in all PowerShell versions; cd - and cd + were added in PowerShell 7."
+          },
+          {
+            task: "List all files including hidden",
+            bash: "ls -la",
+            ps: "Get-ChildItem -Force",
+            short: "gci -Force",
+            note: "-Force reveals hidden and system items (dotfiles, AppData, etc.)."
+          },
+          {
+            task: "List directories or files only",
+            bash: "ls -d */   # or find . -maxdepth 1 -type f",
+            ps: "Get-ChildItem -Directory   # or -File",
+            short: "gci -ad   # -af for files only",
+            note: "-Directory and -File filter cleanly at the provider level."
+          },
+          {
+            task: "List sorted by file size (largest first)",
+            bash: "ls -lhS",
+            ps: "Get-ChildItem -File | Sort-Object Length -Descending | Select-Object Name, @{N='MB';E={[math]::Round($_.Length/1MB,2)}}",
+            short: "gci -af | sort Length -Desc",
+            note: "Length is file size in bytes; PowerShell understands 1KB, 1MB, 1GB, 1TB literals natively."
+          },
+          {
+            task: "List sorted by modified time",
+            bash: "ls -lt",
+            ps: "Get-ChildItem | Sort-Object LastWriteTime -Descending",
+            short: "gci | sort LastWriteTime -Desc",
+            note: "Also inspect CreationTime or LastAccessTime properties on FileSystemInfo objects."
+          },
+          {
+            task: "Resolve canonical absolute path",
+            bash: "realpath ./config/../app.yml",
+            ps: "(Resolve-Path .\\config\\..\\app.yml).Path",
+            short: "(rvpa .\\app.yml).Path",
+            note: "Resolve-Path requires the target to exist; for non-existent paths use [IO.Path]::GetFullPath('rel\\path')."
+          },
+          {
+            task: "Extract parent directory or filename",
+            bash: "dirname /a/b/app.log && basename /a/b/app.log",
+            ps: "Split-Path C:\\a\\b\\app.log -Parent; Split-Path C:\\a\\b\\app.log -Leaf",
+            short: "(Get-Item app.log).DirectoryName / .BaseName",
+            note: "In PS 7+, Split-Path -LeafBase strips the file extension just like basename app.log .log."
+          }
+        ]
+      },
+      {
+        id: "files",
+        name: "File & Directory Ops",
+        desc: "Creating, copying, moving, deleting, linking, and inspecting files",
+        items: [
+          {
+            task: "Create empty file or update timestamp",
+            bash: "touch notes.txt",
+            ps: "if (Test-Path notes.txt) { (Get-Item notes.txt).LastWriteTime = Get-Date } else { New-Item notes.txt -ItemType File }",
+            short: "ni notes.txt -ItemType File -Force",
+            gotcha: true,
+            note: "Warning: New-Item -Force overwrites an existing file to 0 bytes! Check Test-Path first if preserving content."
+          },
+          {
+            task: "Create nested directories",
+            bash: "mkdir -p src/components/ui",
+            ps: "New-Item -ItemType Directory -Path src\\components\\ui -Force",
+            short: "mkdir src\\components\\ui -Force",
+            note: "PowerShell creates intermediate parent directories automatically; -Force suppresses errors if it already exists."
+          },
+          {
+            task: "Copy directory recursively",
+            bash: "cp -r ./dist ./backup",
+            ps: "Copy-Item -Path .\\dist -Destination .\\backup -Recurse -Force",
+            short: "cpi .\\dist .\\backup -r -fo",
+            note: "-Force overwrites existing read-only/target files."
+          },
+          {
+            task: "Move or rename files",
+            bash: "mv old-name.json new-name.json",
+            ps: "Move-Item -Path old-name.json -Destination new-name.json -Force",
+            short: "mi old.json new.json -fo   # or rni for rename",
+            note: "Use Rename-Item (rni) when strictly renaming in place."
+          },
+          {
+            task: "Delete directory recursively without prompt",
+            bash: "rm -rf ./node_modules",
+            ps: "Remove-Item -Path .\\node_modules -Recurse -Force",
+            short: "ri .\\node_modules -r -fo",
+            gotcha: true,
+            note: "Classic trap: 'rm -rf' fails in PowerShell because '-rf' is not combined like POSIX short flags. Add -ErrorAction Ignore to mimic rm -f on missing paths."
+          },
+          {
+            task: "Create symbolic link",
+            bash: "ln -s /target/config.yml ./config.yml",
+            ps: "New-Item -ItemType SymbolicLink -Path .\\config.yml -Target C:\\target\\config.yml",
+            short: "ni -Type Junction -Path linkDir -Target targetDir",
+            note: "SymbolicLink requires Administrator or Windows Developer Mode; directory Junction requires no elevation."
+          },
+          {
+            task: "Inspect full file metadata & permissions",
+            bash: "stat app.exe && ls -l app.exe",
+            ps: "Get-Item app.exe | Format-List *; Get-Acl app.exe",
+            short: "gi app.exe | fl *",
+            note: "Windows uses NTFS ACLs (Get-Acl / Set-Acl or icacls.exe) instead of POSIX rwx octals."
+          },
+          {
+            task: "Create temporary file or folder",
+            bash: "mktemp && mktemp -d",
+            ps: "$tmpFile = New-TemporaryFile; $tmpDir = New-Item -ItemType Directory -Path ([IO.Path]::GetTempPath()) -Name ([Guid]::NewGuid())",
+            short: "$env:TEMP",
+            note: "New-TemporaryFile creates a 0-byte .tmp file in $env:TEMP and returns its FileInfo object."
+          }
+        ]
+      },
+      {
+        id: "text",
+        name: "Reading, Writing & Streams",
+        desc: "Viewing files, following logs, counting lines, heredocs, and safe UTF-8 redirection",
+        items: [
+          {
+            task: "Read entire file",
+            bash: "cat config.json",
+            ps: "Get-Content -Path config.json -Raw",
+            short: "gc config.json -Raw",
+            note: "Without -Raw, Get-Content streams an array of lines (slower for large files or regex across newlines)."
+          },
+          {
+            task: "First N lines / Last N lines",
+            bash: "head -n 20 app.log && tail -n 20 app.log",
+            ps: "Get-Content app.log -TotalCount 20; Get-Content app.log -Tail 20",
+            short: "gc app.log -Head 20   # or -Tail 20",
+            note: "-Tail reads directly from the end of the file without scanning from byte 0."
+          },
+          {
+            task: "Follow growing log file in real time",
+            bash: "tail -f -n 50 server.log",
+            ps: "Get-Content -Path server.log -Tail 50 -Wait",
+            short: "gc server.log -Tail 50 -Wait",
+            note: "Press Ctrl+C to stop following."
+          },
+          {
+            task: "Page through long output",
+            bash: "less README.md",
+            ps: "Get-Content README.md | Out-Host -Paging",
+            short: "gc README.md | more",
+            note: "Supports Space (next page) and Enter (next line)."
+          },
+          {
+            task: "Count lines, words, and characters",
+            bash: "wc -l data.csv",
+            ps: "(Get-Content data.csv | Measure-Object -Line -Word -Character)",
+            short: "(gc data.csv | measure -Line).Lines",
+            note: "For fast line count on huge files: [IO.File]::ReadLines((Resolve-Path data.csv)).Count."
+          },
+          {
+            task: "Write / overwrite UTF-8 file cleanly",
+            bash: "echo \"hello world\" > out.txt",
+            ps: "'hello world' | Set-Content -Path out.txt -Encoding utf8",
+            short: "Set-Content out.txt 'hello world'",
+            gotcha: true,
+            note: "In Windows PowerShell 5.1, '>' (Out-File) defaults to UTF-16LE! Use Set-Content -Encoding utf8 (PS 7+ defaults '>' to UTF-8 without BOM)."
+          },
+          {
+            task: "Append line to file",
+            bash: "echo \"entry\" >> audit.log",
+            ps: "'entry' | Add-Content -Path audit.log -Encoding utf8",
+            short: "ac audit.log 'entry'",
+            note: "Add-Content appends a trailing newline automatically."
+          },
+          {
+            task: "Write to file and stdout simultaneously",
+            bash: "./build.sh | tee build.log",
+            ps: ".\\build.ps1 | Tee-Object -FilePath build.log",
+            short: ".\\build.ps1 | tee build.log",
+            note: "Use Tee-Object -Variable captured to store pipeline output in $captured while still passing it downstream!"
+          },
+          {
+            task: "Multi-line literal heredoc",
+            bash: "cat << 'EOF' > script.py\nprint(\"hello\")\nEOF",
+            ps: "@'\nprint(\"hello\")\n'@ | Set-Content -Path script.py -Encoding utf8",
+            short: "@' ... '@ (literal)  |  @\" ... \"@ (interpolated)",
+            gotcha: true,
+            note: "Opening @' must end the line and closing '@ must start at column 0 with no leading spaces."
+          }
+        ]
+      },
+      {
+        id: "search",
+        name: "Search, Grep & Text Parsing",
+        desc: "Replacing grep, find, sed, awk, cut, sort, uniq, diff, and jq",
+        items: [
+          {
+            task: "Search text in files (grep)",
+            bash: "grep \"ERROR\" app.log",
+            ps: "Select-String -Path app.log -Pattern 'ERROR'",
+            short: "sls 'ERROR' app.log",
+            note: "Case-insensitive regex by default! Add -CaseSensitive for grep-like exact case, or -SimpleMatch for fgrep literal strings."
+          },
+          {
+            task: "Recursive code search with line numbers",
+            bash: "grep -rn \"TODO\" ./src --include=\"*.ts\"",
+            ps: "Get-ChildItem -Path .\\src -Filter *.ts -Recurse -File | Select-String -Pattern 'TODO'",
+            short: "gci .\\src -Filter *.ts -r -af | sls 'TODO'",
+            note: "Returns MatchInfo objects with Filename, LineNumber, Line, and Matches properties."
+          },
+          {
+            task: "Invert match / Context lines",
+            bash: "grep -v \"DEBUG\" app.log   # or grep -C 3 \"FATAL\" app.log",
+            ps: "Select-String -Path app.log -Pattern 'DEBUG' -NotMatch   # or -Context 3,3",
+            short: "sls 'DEBUG' app.log -NotMatch",
+            note: "-Context 2,5 captures 2 lines before (-B 2) and 5 lines after (-A 5)."
+          },
+          {
+            task: "Find files by name or glob",
+            bash: "find . -type f -name \"*.log\"",
+            ps: "Get-ChildItem -Path . -Filter *.log -Recurse -File",
+            short: "gci -Filter *.log -r -af",
+            note: "-Filter runs inside the filesystem provider and is much faster than -Include."
+          },
+          {
+            task: "Find large or recently modified files",
+            bash: "find . -type f -size +100M -mtime -7",
+            ps: "Get-ChildItem -Recurse -File | Where-Object { $_.Length -gt 100MB -and $_.LastWriteTime -gt (Get-Date).AddDays(-7) }",
+            short: "gci -r -af | ? Length -gt 100MB",
+            note: "Readable property comparisons replace cryptic find flags."
+          },
+          {
+            task: "Regex find & replace in file (sed)",
+            bash: "sed -i 's/localhost:3000/api.prod.io/g' .env",
+            ps: "(Get-Content .env -Raw) -replace 'localhost:3000', 'api.prod.io' | Set-Content .env -NoNewline",
+            short: "'abc123' -replace '\\d+', 'X'   # -creplace for case-sensitive",
+            note: "Use $1, $2 in replacement strings (single-quoted!) for regex capture groups."
+          },
+          {
+            task: "Parse CSV or columnar text (awk / cut)",
+            bash: "awk -F',' '{print $1, $3}' users.csv",
+            ps: "Import-Csv users.csv | Select-Object Username, Role",
+            short: "gc file.txt | % { ($_ -split ':')[0] }   # cut -d':' -f1",
+            note: "Import-Csv / Export-Csv -NoTypeInformation handles quoted commas properly unlike naive awk splits."
+          },
+          {
+            task: "Sort & deduplicate / Frequency count",
+            bash: "sort names.txt | uniq -c | sort -nr",
+            ps: "Get-Content names.txt | Group-Object | Sort-Object Count -Descending | Select-Object Count, Name",
+            short: "gc names.txt | sort -Unique   # plain sort | uniq",
+            note: "Group-Object (group) aggregates any object property without pre-sorting."
+          },
+          {
+            task: "Compare two files (diff)",
+            bash: "diff old.txt new.txt",
+            ps: "Compare-Object (Get-Content old.txt) (Get-Content new.txt)",
+            short: "git --no-pager diff --no-index old.txt new.txt",
+            gotcha: true,
+            note: "Compare-Object sorts/compares sets by default (<= is left, => is right). Add -SyncWindow 0 for strict line-order comparison, or use git diff --no-index."
+          },
+          {
+            task: "Query & transform JSON (jq)",
+            bash: "jq '.items[] | select(.active) | .name' data.json",
+            ps: "(Get-Content data.json -Raw | ConvertFrom-Json).items | Where-Object active | ForEach-Object name",
+            short: "$obj | ConvertTo-Json -Depth 10",
+            gotcha: true,
+            note: "ConvertTo-Json defaults to -Depth 2 and silently truncates deeper nested objects to type names — always pass -Depth 10 when serializing!"
+          }
+        ]
+      },
+      {
+        id: "env",
+        name: "Variables, Env & Profile",
+        desc: "Shell variables, environment variables, PATH, aliases, and startup profiles",
+        items: [
+          {
+            task: "Assign & interpolate local variable",
+            bash: "NAME=\"Ada\" && echo \"Hello ${NAME}!\"",
+            ps: "$name = 'Ada'; \"Hello $($name)!\"",
+            short: "\"Items: $($list.Count)\"",
+            note: "Single quotes '...' are 100% literal; double quotes \"...\" expand $var and $(expression)."
+          },
+          {
+            task: "Set & read environment variable",
+            bash: "export DATABASE_URL=\"postgres://...\" && echo \"$DATABASE_URL\"",
+            ps: "$env:DATABASE_URL = 'postgres://...'; $env:DATABASE_URL",
+            short: "[Environment]::SetEnvironmentVariable('KEY','VAL','User')  # persistent",
+            note: "$env:VAR applies to the current session and child processes; use SetEnvironmentVariable(...,'User') to persist across terminals."
+          },
+          {
+            task: "List or unset environment variables",
+            bash: "env   # and   unset DATABASE_URL",
+            ps: "Get-ChildItem Env:   # and   Remove-Item Env:\\DATABASE_URL",
+            short: "gci env:   |   $env:DATABASE_URL = $null",
+            note: "Env: is a PowerShell drive just like C: or HKLM: (Windows Registry)!"
+          },
+          {
+            task: "Append directory to PATH",
+            bash: "export PATH=\"$PATH:$HOME/.local/bin\"",
+            ps: "$env:PATH += \";$HOME\\.local\\bin\"",
+            short: "$env:PATH -split ';'   # inspect entries cleanly",
+            note: "Windows separates PATH entries with ';' instead of ':' (use [IO.Path]::PathSeparator in cross-platform scripts)."
+          },
+          {
+            task: "Locate executable in PATH (which / type)",
+            bash: "which python && which -a python",
+            ps: "Get-Command python; Get-Command python -All",
+            short: "gcm python | Select-Object CommandType, Source",
+            note: "where.exe python also lists all matching binaries on PATH (note: 'where' without .exe is Where-Object!)."
+          },
+          {
+            task: "Create alias with arguments",
+            bash: "alias gs='git status -sb'",
+            ps: "function gs { git status -sb @args }",
+            short: "Set-Alias -Name vim -Value nvim   # command-to-command only",
+            gotcha: true,
+            note: "Set-Alias cannot include parameters/flags — wrap commands with flags in a tiny function using @args."
+          },
+          {
+            task: "Reload shell startup config",
+            bash: "source ~/.bashrc",
+            ps: ". $PROFILE",
+            short: "if (!(Test-Path $PROFILE)) { New-Item $PROFILE -Force }; notepad $PROFILE",
+            note: "Leading dot '. .\\script.ps1' executes in the current scope (dot-sourcing) instead of a child scope."
+          }
+        ]
+      },
+      {
+        id: "proc",
+        name: "Processes, Services & System",
+        desc: "Managing processes, background jobs, services, disk space, and privileges",
+        items: [
+          {
+            task: "List top CPU/memory processes",
+            bash: "ps aux --sort=-%cpu | head -n 15",
+            ps: "Get-Process | Sort-Object CPU -Descending | Select-Object -First 15 Id, ProcessName, CPU, @{N='MemMB';E={[math]::Round($_.WorkingSet64/1MB,1)}}",
+            short: "gps | sort CPU -Desc | select -First 15",
+            note: "Get-Process returns live .NET Process objects."
+          },
+          {
+            task: "Find process with full command-line args",
+            bash: "ps aux | grep python",
+            ps: "Get-CimInstance Win32_Process -Filter \"Name LIKE '%python%'\" | Select-Object ProcessId, Name, CommandLine",
+            short: "gps *python*   # PS 7+ exposes .CommandLine directly on Get-Process",
+            tags: ["ps7"],
+            note: "In Windows PowerShell 5.1, Get-CimInstance Win32_Process is required to read CommandLine."
+          },
+          {
+            task: "Kill process by PID or name",
+            bash: "kill -9 4820   # or   pkill -f node",
+            ps: "Stop-Process -Id 4820 -Force   # or   Stop-Process -Name node -Force",
+            short: "kill 4820 -Force",
+            note: "Add -WhatIf to preview which processes would be terminated before running -Force."
+          },
+          {
+            task: "Background jobs ( & , jobs, fg )",
+            bash: "./long_task.sh & && jobs && wait",
+            ps: "$job = Start-Job { .\\long_task.ps1 }; Get-Job; Receive-Job $job -Wait -AutoRemoveJob",
+            short: ".\\long_task.ps1 &   # '&' suffix works in PS 7+",
+            tags: ["ps7"],
+            note: "Start-ThreadJob (PS 7+ / module) is much faster and lighter than process-isolated Start-Job."
+          },
+          {
+            task: "Manage system services (systemctl)",
+            bash: "systemctl status nginx && sudo systemctl restart nginx",
+            ps: "Get-Service nginx; Restart-Service nginx -Force",
+            short: "gsv *docker*   |   Start-Service / Stop-Service",
+            note: "Filter running services via Get-Service | Where-Object Status -eq 'Running'."
+          },
+          {
+            task: "Check free disk space & directory size",
+            bash: "df -h   &&   du -sh ./logs",
+            ps: "Get-PSDrive -PSProvider FileSystem; \"{0:N2} MB\" -f ((Get-ChildItem .\\logs -Recurse -File | Measure-Object Length -Sum).Sum / 1MB)",
+            short: "Get-Volume",
+            note: "PowerShell has no built-in single-word 'du'; summing Length with Measure-Object is the standard idiom."
+          },
+          {
+            task: "Run elevated (sudo) & check admin status",
+            bash: "sudo ./install.sh   &&   id -u",
+            ps: "Start-Process powershell -Verb RunAs -ArgumentList '-NoExit -File .\\install.ps1'",
+            short: "([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrator')",
+            note: "Windows 11 24H2+ also includes native 'sudo' (enable in Settings > For Developers)."
+          },
+          {
+            task: "Benchmark command execution time & history",
+            bash: "time ./build.sh   &&   history | tail -n 30",
+            ps: "Measure-Command { .\\build.ps1 }; Get-Content (Get-PSReadLineOption).HistorySavePath -Tail 30",
+            short: "Get-History   # current session only; PSReadLine stores cross-session history",
+            note: "Ctrl+R reverse interactive history search works out of the box via PSReadLine."
+          }
+        ]
+      },
+      {
+        id: "net",
+        name: "Networking, HTTP & Archives",
+        desc: "REST APIs, downloads, port checks, DNS, archives, hashes, and Base64",
+        items: [
+          {
+            task: "GET JSON API & parse response",
+            bash: "curl -s https://api.github.com/repos/PowerShell/PowerShell | jq .stargazers_count",
+            ps: "(Invoke-RestMethod -Uri 'https://api.github.com/repos/PowerShell/PowerShell').stargazers_count",
+            short: "(irm https://api.github.com/repos/PowerShell/PowerShell).stargazers_count",
+            note: "Invoke-RestMethod (irm) automatically deserializes JSON into native PowerShell objects!"
+          },
+          {
+            task: "POST JSON request with custom headers",
+            bash: "curl -X POST -H \"Authorization: Bearer $TOK\" -H \"Content-Type: application/json\" -d '{\"env\":\"prod\"}' $URL",
+            ps: "Invoke-RestMethod -Uri $URL -Method Post -Headers @{ Authorization = \"Bearer $TOK\" } -ContentType 'application/json' -Body (@{ env = 'prod' } | ConvertTo-Json)",
+            short: "curl.exe -X POST ...   # invoke real curl binary on Windows 10/11",
+            gotcha: true,
+            note: "In PS 5.1 'curl' aliases Invoke-WebRequest and breaks curl flags! Use Invoke-RestMethod or explicit curl.exe."
+          },
+          {
+            task: "Download file from URL",
+            bash: "wget -O tool.zip https://example.com/tool.zip",
+            ps: "$ProgressPreference = 'SilentlyContinue'; Invoke-WebRequest -Uri 'https://example.com/tool.zip' -OutFile tool.zip",
+            short: "curl.exe -fLo tool.zip https://example.com/tool.zip",
+            gotcha: true,
+            note: "In PS 5.1, rendering the byte-by-byte progress bar slows Invoke-WebRequest 10x; disabling $ProgressPreference or using curl.exe fixes it (fixed in PS 7+)."
+          },
+          {
+            task: "Test host reachability & TCP port (ping / nc)",
+            bash: "ping -c 4 1.1.1.1   &&   nc -zv db.internal 5432",
+            ps: "Test-Connection 1.1.1.1 -Count 4; Test-NetConnection db.internal -Port 5432",
+            short: "tnc db.internal -Port 5432",
+            note: "Test-NetConnection (tnc) returns TcpTestSucceeded ($true/$false), remote IP, and interface details."
+          },
+          {
+            task: "Find which process owns a local port (lsof / ss)",
+            bash: "lsof -i :8080   # or   ss -tulpn | grep :8080",
+            ps: "Get-NetTCPConnection -LocalPort 8080 | Select-Object LocalAddress, LocalPort, State, OwningProcess, @{N='Process';E={(Get-Process -Id $_.OwningProcess).ProcessName}}",
+            short: "Get-Process -Id (Get-NetTCPConnection -LocalPort 8080).OwningProcess",
+            note: "Replaces netstat -ano | findstr :8080 + tasklist lookups."
+          },
+          {
+            task: "DNS lookup & local IP addresses",
+            bash: "dig example.com +short   &&   ip -4 addr",
+            ps: "Resolve-DnsName example.com; Get-NetIPAddress -AddressFamily IPv4 | Select-Object InterfaceAlias, IPAddress",
+            short: "Resolve-DnsName example.com -Type TXT",
+            note: "Flush local DNS cache via Clear-DnsClientCache."
+          },
+          {
+            task: "Compress & extract .zip and .tar.gz",
+            bash: "zip -r app.zip ./src && unzip app.zip -d ./out && tar -xzf pkg.tar.gz",
+            ps: "Compress-Archive -Path .\\src -DestinationPath app.zip -Force; Expand-Archive -Path app.zip -DestinationPath .\\out -Force; tar.exe -xzf pkg.tar.gz",
+            short: "tar.exe -czf pkg.tar.gz ./src",
+            note: "Windows 10/11 includes native BSD tar.exe supporting .tar.gz, .tar.xz, and .zip."
+          },
+          {
+            task: "File checksums & Base64 encode/decode",
+            bash: "sha256sum app.exe   &&   echo -n 'secret' | base64",
+            ps: "Get-FileHash app.exe -Algorithm SHA256; [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('secret'))",
+            short: "[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($b64))",
+            note: "Get-FileHash supports SHA256 (default), SHA1, SHA384, SHA512, and MD5."
+          }
+        ]
+      },
+      {
+        id: "flow",
+        name: "Chaining, Redirection & Scripting",
+        desc: "&& / || chaining, /dev/null, xargs, conditionals, loops, and strict mode",
+        items: [
+          {
+            task: "Conditional command chaining (&& and ||)",
+            bash: "npm ci && npm test || echo \"Tests failed\"",
+            ps: "npm ci; if ($?) { npm test }; if (-not $?) { Write-Error 'Tests failed' }",
+            short: "npm ci && npm test || 'Failed'   # native in PowerShell 7+",
+            tags: ["ps7"],
+            gotcha: true,
+            note: "&& and || are syntax errors in Windows PowerShell 5.1 — use '; if ($?) { ... }' when compatibility matters."
+          },
+          {
+            task: "Silence output & merge stderr (/dev/null, 2>&1)",
+            bash: "cmd > /dev/null 2>&1",
+            ps: "cmd *> $null",
+            short: "$null = cmd   # faster than | Out-Null for stdout",
+            note: "PowerShell has 6 streams (1=Success, 2=Error, 3=Warning, 4=Verbose, 5=Debug, 6=Info); '*>' redirects all of them."
+          },
+          {
+            task: "Check exit code of external CLI tool",
+            bash: "git diff --quiet || exit 1",
+            ps: "git diff --quiet; if ($LASTEXITCODE -ne 0) { exit 1 }",
+            short: "$LASTEXITCODE (int)  vs  $? (bool)",
+            gotcha: true,
+            note: "Always inspect $LASTEXITCODE after native executables; $? can be overwritten or misled by stderr redirection in PS 5.1."
+          },
+          {
+            task: "Pipe items into destructive command safely (xargs)",
+            bash: "find . -name \"*.bak\" -print0 | xargs -0 rm -v",
+            ps: "Get-ChildItem -Recurse -Filter *.bak -File | Remove-Item -WhatIf",
+            short: "Remove -WhatIf when ready to execute",
+            note: "-WhatIf is PowerShell's dry-run superpower across Remove-Item, Stop-Process, Move-Item, etc. And spaces in filenames never break object pipes!"
+          },
+          {
+            task: "Test file, directory, or empty string",
+            bash: "[[ -f app.yml && -d logs && -n \"$ENV\" ]]",
+            ps: "(Test-Path app.yml -PathType Leaf) -and (Test-Path logs -PathType Container) -and -not [string]::IsNullOrWhiteSpace($ENV)",
+            short: "Test-Path .\\path",
+            note: "Avoid plain if ($str) when whitespace-only strings should count as empty; IsNullOrWhiteSpace handles null, '', and spaces."
+          },
+          {
+            task: "Loops & numeric ranges",
+            bash: "for i in {1..5}; do echo \"Attempt $i\"; done",
+            ps: "1..5 | ForEach-Object { \"Attempt $_\" }   # or foreach ($f in Get-ChildItem *.log) { $f.FullName }",
+            short: "1..5 | % { \"Attempt $_\" }",
+            note: "Statement 'foreach ($x in $items)' is faster in scripts; pipeline 'ForEach-Object' (%) streams interactively."
+          },
+          {
+            task: "Strict fail-fast script header",
+            bash: "#!/usr/bin/env bash\nset -euo pipefail",
+            ps: "#!/usr/bin/env pwsh\nSet-StrictMode -Version Latest\n$ErrorActionPreference = 'Stop'\n$PSNativeCommandUseErrorActionPreference = $true  # PS 7.4+",
+            short: "cmd -ErrorAction Stop",
+            tags: ["ps7"],
+            note: "Set-StrictMode catches uninitialized variables (set -u); $ErrorActionPreference = 'Stop' halts on cmdlet errors (set -e)."
+          }
+        ]
+      }
+    ];
+
+    const state = {
+      category: "all",
+      query: "",
+      compact: false
+    };
+
+    const categoriesContainer = document.getElementById("categoriesContainer");
+    const filterPills = document.getElementById("filterPills");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearch = document.getElementById("clearSearch");
+    const statsLabel = document.getElementById("statsLabel");
+    const emptyState = document.getElementById("emptyState");
+    const compactToggle = document.getElementById("compactToggle");
+    const themeToggle = document.getElementById("themeToggle");
+    const printBtn = document.getElementById("printBtn");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const tokens = query
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .map(escapeRegExp);
+      if (!tokens.length) return safe;
+      const regex = new RegExp("(" + tokens.join("|") + ")", "gi");
+      return safe.replace(regex, "<mark>$1</mark>");
+    }
+
+    function matchesItem(item, catName, query) {
+      if (!query) return true;
+      const haystack = [
+        item.task,
+        item.bash,
+        item.ps,
+        item.short || "",
+        item.note || "",
+        catName
+      ]
+        .join(" ")
+        .toLowerCase();
+      return query
+        .toLowerCase()
+        .trim()
+        .split(/\s+/)
+        .every((tok) => haystack.includes(tok));
+    }
+
+    function renderPills() {
+      const totalAll = CATEGORIES.reduce((acc, c) => acc + c.items.length, 0);
+      const pills = [
+        { id: "all", name: "All Commands", count: totalAll },
+        ...CATEGORIES.map((c) => ({ id: c.id, name: c.name, count: c.items.length })),
+        { id: "gotchas", name: "Gotchas & Traps", count: CATEGORIES.reduce((a, c) => a + c.items.filter((i) => i.gotcha).length, 0) },
+        { id: "operators", name: "Operators & Vars", count: 12 }
+      ];
+
+      filterPills.innerHTML = pills
+        .map(
+          (p) => `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${state.category === p.id}"
+            class="pill-btn ${state.category === p.id ? "active" : ""}"
+            data-cat="${p.id}"
+          >
+            <span>${escapeHtml(p.name)}</span>
+            <span class="pill-count">${p.count}</span>
+          </button>`
+        )
+        .join("");
+    }
+
+    function renderCommands() {
+      const q = state.query.trim();
+      let shownCount = 0;
+      const totalCount = CATEGORIES.reduce((acc, c) => acc + c.items.length, 0);
+
+      const htmlSections = CATEGORIES.map((cat) => {
+        if (state.category !== "all" && state.category !== "gotchas" && state.category !== cat.id) {
+          return "";
+        }
+
+        const filteredItems = cat.items.filter((item) => {
+          if (state.category === "gotchas" && !item.gotcha) return false;
+          return matchesItem(item, cat.name, q);
+        });
+
+        if (!filteredItems.length) return "";
+        shownCount += filteredItems.length;
+
+        const rowsHtml = filteredItems
+          .map((item) => {
+            const tags = [];
+            if (item.gotcha) {
+              tags.push('<span class="tag tag-gotcha">Gotcha</span>');
+            }
+            if (item.tags && item.tags.includes("ps7")) {
+              tags.push('<span class="tag tag-ps7">PS 7+ note</span>');
+            }
+
+            return `
+            <article class="cmd-row ${item.gotcha ? "gotcha-row" : ""}">
+              <div class="cmd-meta">
+                <div class="cmd-task">${highlightText(item.task, q)}</div>
+                ${tags.length ? `<div class="cmd-tags">${tags.join("")}</div>` : ""}
+              </div>
+
+              <div class="code-cell">
+                <div class="code-box bash-box">
+                  <span class="code-prefix">$</span>
+                  <code class="code-text">${highlightText(item.bash, q)}</code>
+                  <button class="copy-btn" type="button" data-copy="${escapeHtml(item.bash)}" title="Copy Bash command">Copy</button>
+                </div>
+              </div>
+
+              <div class="code-cell">
+                <div class="code-box ps-box">
+                  <span class="code-prefix">PS&gt;</span>
+                  <code class="code-text">${highlightText(item.ps, q)}</code>
+                  <button class="copy-btn" type="button" data-copy="${escapeHtml(item.ps)}" title="Copy PowerShell command">Copy</button>
+                </div>
+                ${
+                  item.short
+                    ? `<div class="short-form"><span>Shorthand / Alt:</span> <code>${highlightText(item.short, q)}</code></div>`
+                    : ""
+                }
+                ${item.note ? `<p class="cmd-note">${highlightText(item.note, q)}</p>` : ""}
+              </div>
+            </article>`;
+          })
+          .join("");
+
+        return `
+        <section class="category-section" id="cat-${cat.id}">
+          <div class="category-header">
+            <div class="category-title">
+              <span>${escapeHtml(cat.name)}</span>
+              <span class="category-badge">${filteredItems.length}</span>
+            </div>
+            <span class="category-desc">${escapeHtml(cat.desc)}</span>
+          </div>
+          <div class="cmd-list">${rowsHtml}</div>
+        </section>`;
+      }).join("");
+
+      const quickRef = document.getElementById("quick-reference");
+      const showQuickRef = (state.category === "all" || state.category === "operators") && (!q || matchesItem({ task: "operators variables comparison eq ne gt lt like match lastexitcode psscriptroot args null", bash: "== != && || $? $@", ps: "-eq -ne -gt -lt -like -match $LASTEXITCODE $PSScriptRoot $_ $PROFILE" }, "Quick Reference", q));
+      if (quickRef) {
+        quickRef.style.display = showQuickRef ? "" : "none";
+      }
+
+      if (state.category === "operators") {
+        categoriesContainer.innerHTML = "";
+        emptyState.classList.toggle("visible", !showQuickRef);
+        statsLabel.textContent = "Showing Operators & Automatic Variables reference";
+        clearSearch.classList.toggle("visible", q.length > 0);
+        return;
+      }
+
+      categoriesContainer.innerHTML = htmlSections;
+      emptyState.classList.toggle("visible", shownCount === 0 && !showQuickRef);
+      statsLabel.textContent =
+        shownCount === totalCount && !q && state.category === "all"
+          ? `Showing all ${totalCount} translations`
+          : `Showing ${shownCount} of ${totalCount} translations`;
+      clearSearch.classList.toggle("visible", q.length > 0);
+    }
+
+    filterPills.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-btn");
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      renderPills();
+      renderCommands();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      renderCommands();
+    });
+
+    clearSearch.addEventListener("click", () => {
+      state.query = "";
+      searchInput.value = "";
+      searchInput.focus();
+      renderCommands();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      } else if (e.key === "Escape" && document.activeElement === searchInput) {
+        if (searchInput.value) {
+          state.query = "";
+          searchInput.value = "";
+          renderCommands();
+        } else {
+          searchInput.blur();
+        }
+      }
+    });
+
+    categoriesContainer.addEventListener("click", async (e) => {
+      const btn = e.target.closest(".copy-btn");
+      if (!btn) return;
+      const raw = btn.getAttribute("data-copy");
+      try {
+        await navigator.clipboard.writeText(raw);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = raw;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      const prev = btn.textContent;
+      btn.textContent = "Copied!";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = prev;
+        btn.classList.remove("copied");
+      }, 1300);
+    });
+
+    compactToggle.addEventListener("click", () => {
+      state.compact = !state.compact;
+      document.body.classList.toggle("compact-mode", state.compact);
+      compactToggle.setAttribute("aria-pressed", String(state.compact));
+    });
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "Light Theme" : "Dark Theme";
+      try {
+        localStorage.setItem("bash-ps-theme", theme);
+      } catch {}
+    }
+
+    (function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem("bash-ps-theme");
+      } catch {}
+      if (saved === "light" || saved === "dark") {
+        applyTheme(saved);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+        applyTheme("light");
+      } else {
+        applyTheme("dark");
+      }
+    })();
+
+    themeToggle.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    printBtn.addEventListener("click", () => window.print());
+
+    renderPills();
+    renderCommands();
+  </script>
+</body>
+</html>
