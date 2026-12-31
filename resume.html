@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inácio Medeiros — Résumé</title>
+    <meta name="description"
+        content="Résumé of Inácio Medeiros, IT Analyst working on AI and machine learning at SERPRO and computational biologist with a PhD in Bioinformatics.">
+    <meta name="author" content="Inácio Medeiros">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+    <style>
+        :root {
+            --navy: #1d3557;
+            --navy-deep: #13233b;
+            --ink: #1f2933;
+            --muted: #5f6b7a;
+            --faint: #9aa6b4;
+            --rule: #d6dde6;
+            --hairline: #edf1f5;
+            --paper: #ffffff;
+            --canvas: #eef1f5;
+            --gutter: 9.25rem;
+            --serif: "Cormorant Garamond", "EB Garamond", Garamond, Georgia, serif;
+            --sans: "Source Sans 3", "Source Sans Pro", "Segoe UI", Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 15px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            background: var(--canvas);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 1rem;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: var(--navy);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color .15s ease, color .15s ease;
+        }
+
+        a:hover,
+        a:focus-visible {
+            border-bottom-color: currentColor;
+        }
+
+        /* ---------- Toolbar (screen only) ---------- */
+        .toolbar {
+            max-width: 860px;
+            margin: 24px auto 0;
+            padding: 0 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: .87rem;
+        }
+
+        .toolbar a {
+            color: var(--muted);
+        }
+
+        .toolbar button {
+            font: inherit;
+            color: var(--navy);
+            background: transparent;
+            border: 1px solid var(--rule);
+            border-radius: 4px;
+            padding: .3rem .85rem;
+            cursor: pointer;
+            transition: border-color .15s ease;
+        }
+
+        .toolbar button:hover,
+        .toolbar button:focus-visible {
+            border-color: var(--navy);
+        }
+
+        /* ---------- Sheet ---------- */
+        .page {
+            max-width: 860px;
+            margin: 12px auto 48px;
+            padding: 56px 64px 36px;
+            background: var(--paper);
+            border-top: 4px solid var(--navy);
+            box-shadow: 0 1px 2px rgba(19, 35, 59, .06), 0 12px 32px rgba(19, 35, 59, .08);
+        }
+
+        /* ---------- Masthead ---------- */
+        .masthead {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 3px double var(--navy);
+        }
+
+        .name {
+            margin: 0;
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: 3.3rem;
+            line-height: 1;
+            letter-spacing: .02em;
+            color: var(--navy-deep);
+        }
+
+        .headline {
+            margin: 12px 0 14px;
+            font-size: .8rem;
+            font-weight: 600;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--navy);
+        }
+
+        .contact {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-size: .88rem;
+            color: var(--muted);
+        }
+
+        .contact li+li::before {
+            content: "·";
+            margin: 0 .6em;
+            color: var(--faint);
+        }
+
+        .contact a {
+            color: var(--muted);
+        }
+
+        .contact a:hover,
+        .contact a:focus-visible {
+            color: var(--navy);
+        }
+
+        /* ---------- Sections ---------- */
+        section {
+            margin-top: 26px;
+        }
+
+        h2 {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 0 0 10px;
+            font-family: var(--serif);
+            font-weight: 700;
+            font-size: 1.33rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--navy);
+        }
+
+        h2::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--rule);
+        }
+
+        .summary {
+            margin: 0;
+            font-size: 1.02rem;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: var(--gutter) 1fr;
+            column-gap: 1.75rem;
+        }
+
+        .meta {
+            padding-top: 2px;
+            font-size: .85rem;
+            line-height: 1.4;
+            color: var(--muted);
+        }
+
+        .meta .when {
+            display: block;
+            font-weight: 600;
+            color: var(--navy);
+            letter-spacing: .02em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .meta .where {
+            display: block;
+        }
+
+        /* ---------- Skills & languages ---------- */
+        .defs {
+            margin: 0;
+        }
+
+        .defs .row {
+            padding: 4px 0;
+        }
+
+        .defs dt {
+            font-weight: 600;
+            font-size: .9rem;
+            color: var(--navy);
+            padding-top: 1px;
+        }
+
+        .defs dd {
+            margin: 0;
+        }
+
+        /* ---------- Experience & education ---------- */
+        .entry {
+            padding: 11px 0;
+        }
+
+        .entry+.entry {
+            border-top: 1px solid var(--hairline);
+        }
+
+        h3 {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .org {
+            margin: 0 0 5px;
+            font-family: var(--serif);
+            font-style: italic;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--navy);
+        }
+
+        .note {
+            margin: 4px 0 0;
+            font-size: .88rem;
+            font-style: italic;
+            color: var(--muted);
+        }
+
+        .entry p {
+            margin: 0;
+        }
+
+        .points {
+            margin: 4px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .points li {
+            position: relative;
+            margin: 3px 0;
+            padding-left: 1.05rem;
+        }
+
+        .points li::before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: .64em;
+            width: 5px;
+            height: 5px;
+            background: var(--navy);
+            transform: rotate(45deg);
+        }
+
+        /* ---------- Publications & talks ---------- */
+        .metrics {
+            margin: 0 0 6px;
+            font-size: .92rem;
+            color: var(--muted);
+        }
+
+        .metrics strong {
+            color: var(--ink);
+        }
+
+        .list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .item {
+            padding: 6px 0;
+        }
+
+        .item .title {
+            display: block;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .item .authors,
+        .item .venue {
+            display: block;
+            font-size: .93rem;
+        }
+
+        .item .authors strong {
+            color: var(--navy-deep);
+        }
+
+        .item .venue {
+            color: var(--muted);
+        }
+
+        .item .venue em {
+            color: var(--ink);
+        }
+
+        .item .venue a {
+            color: var(--muted);
+        }
+
+        .item .venue a:hover,
+        .item .venue a:focus-visible {
+            color: var(--navy);
+        }
+
+        .nw {
+            white-space: nowrap;
+        }
+
+        .translation {
+            display: block;
+            font-style: italic;
+            color: var(--muted);
+            font-size: .93rem;
+        }
+
+        /* ---------- Footer ---------- */
+        .footer {
+            margin-top: 30px;
+            padding-top: 12px;
+            border-top: 1px solid var(--rule);
+            text-align: center;
+            font-size: .8rem;
+            letter-spacing: .04em;
+            color: var(--muted);
+        }
+
+        /* ---------- Small screens ---------- */
+        @media (max-width: 700px) {
+            html {
+                font-size: 14.5px;
+            }
+
+            .toolbar {
+                margin: 12px 14px 0;
+            }
+
+            .page {
+                margin: 8px 0 0;
+                padding: 32px 22px 28px;
+                box-shadow: none;
+            }
+
+            .name {
+                font-size: 2.5rem;
+            }
+
+            .headline {
+                letter-spacing: .12em;
+            }
+
+            .contact {
+                gap: 0 1rem;
+            }
+
+            .contact li+li::before {
+                content: none;
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+                row-gap: 2px;
+            }
+
+            .meta .when,
+            .meta .where {
+                display: inline;
+            }
+
+            .meta .where::before {
+                content: " · ";
+            }
+        }
+
+        /* ---------- Print ---------- */
+        @page {
+            size: A4;
+            margin: 13mm 15mm 14mm;
+        }
+
+        @media print {
+            html {
+                font-size: 9.6pt;
+            }
+
+            :root {
+                --gutter: 8.4rem;
+            }
+
+            body {
+                background: #fff;
+                line-height: 1.42;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .toolbar {
+                display: none;
+            }
+
+            .page {
+                max-width: none;
+                margin: 0;
+                padding: 0;
+                border-top: 0;
+                box-shadow: none;
+            }
+
+            section {
+                margin-top: 15pt;
+            }
+
+            h2 {
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+
+            .item,
+            .defs .row,
+            .points li,
+            .entry .note {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .entry h3,
+            .entry .org {
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+
+            .entry .note {
+                break-before: avoid;
+                page-break-before: avoid;
+            }
+
+            a {
+                border-bottom: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="toolbar" aria-label="Page actions">
+        <a href="./index.html">← Personal website</a>
+        <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    </nav>
+
+    <main class="page">
+        <header class="masthead">
+            <h1 class="name">Inácio Medeiros</h1>
+            <p class="headline">IT Analyst in AI &amp; Machine Learning · Computational Biologist</p>
+            <ul class="contact">
+                <li>Natal, Brazil</li>
+                <li><a href="mailto:inaciogmedeiros@gmail.com">inaciogmedeiros@gmail.com</a></li>
+                <li><a href="https://inaciomdrs.github.io/">inaciomdrs.github.io</a></li>
+            </ul>
+            <ul class="contact">
+                <li><a href="https://www.linkedin.com/in/inacio-medeiros-709755143">LinkedIn</a></li>
+                <li><a href="https://github.com/inaciomdrs">GitHub</a></li>
+                <li><a href="https://scholar.google.com/citations?user=U_cVXTAAAAAJ">Google Scholar</a></li>
+                <li><a href="https://orcid.org/0000-0002-3407-218X">ORCID 0000-0002-3407-218X</a></li>
+                <li><a href="https://lattes.cnpq.br/8450369742588953">Lattes</a></li>
+            </ul>
+        </header>
+
+        <section aria-labelledby="profile">
+            <h2 id="profile">Profile</h2>
+            <p class="summary">
+                IT Analyst at SERPRO, Brazil's Federal Data Processing Service, developing AI solutions for internal
+                corporate demands with natural language processing, large language models and time-series
+                forecasting. Computational biologist with a PhD in Bioinformatics and postdoctoral experience at
+                Institut Curie, specialized in next-generation sequencing (NGS) data analysis, single-cell and spatial
+                transcriptomics, and machine learning. Research contributions span variant pathogenicity prediction,
+                <span class="nw">SARS-CoV-2</span> genomics, metagenomics and neuroscience, published in journals
+                including
+                <em>Scientific Reports</em>, <em>BMC Bioinformatics</em>, <em>iScience</em> and <em>PeerJ</em>.
+            </p>
+        </section>
+
+        <section aria-labelledby="competencies">
+            <h2 id="competencies">Core Competencies</h2>
+            <dl class="defs">
+                <div class="row">
+                    <dt>AI &amp; Machine Learning</dt>
+                    <dd>Natural language processing, large language models, time-series forecasting, predictive
+                        modeling, clustering, metaheuristics and evolutionary optimization</dd>
+                </div>
+                <div class="row">
+                    <dt>Bioinformatics</dt>
+                    <dd>NGS data analysis, variant analysis and pathogenicity prediction, genome assembly and
+                        annotation, metagenomics</dd>
+                </div>
+                <div class="row">
+                    <dt>Single-cell &amp; Spatial</dt>
+                    <dd><span class="nw">snRNA-seq</span>, <span class="nw">snATAC-seq</span>, 10x Visium spatial
+                        transcriptomics, cell-type deconvolution, CNV
+                        analysis, functional annotation</dd>
+                </div>
+                <div class="row">
+                    <dt>Programming</dt>
+                    <dd>Python, R, Linux, high-performance computing (HPC), computational pipelines, web development
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <section aria-labelledby="experience">
+            <h2 id="experience">Professional Experience</h2>
+
+            <article class="entry row">
+                <div class="meta">
+                    <span class="when">Oct 2024 – Present</span>
+                    <span class="where">Recife, Brazil</span>
+                </div>
+                <div>
+                    <h3>IT Analyst</h3>
+                    <p class="org">SERPRO — Federal Data Processing Service</p>
+                    <ul class="points">
+                        <li>Develop AI solutions to address SERPRO's internal corporate demands.</li>
+                        <li>Work on corporate AI projects involving natural language processing, large language
+                            models and time-series forecasting.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="entry row">
+                <div class="meta">
+                    <span class="when">Sep 2023 – Oct 2024</span>
+                    <span class="where">Saint-Cloud, France</span>
+                </div>
+                <div>
+                    <h3>Postdoctoral Researcher</h3>
+                    <p class="org">Institut Curie — Computational Biology and Integrative Genomics of Cancer, U900
+                    </p>
+                    <ul class="points">
+                        <li>Characterized intra-tumor heterogeneity of embryonal pediatric brain tumors, identifying
+                            cell types and master-regulator genes.</li>
+                        <li>Analyzed 10x Visium spatial transcriptomics, <span class="nw">snRNA-seq</span> and <span
+                                class="nw">snATAC-seq</span> data.</li>
+                        <li>Applied cell-type deconvolution, copy-number variation (CNV) analysis and functional
+                            annotation.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="entry row">
+                <div class="meta">
+                    <span class="when">Apr 2016 – Oct 2024</span>
+                    <span class="where">Natal, Brazil</span>
+                </div>
+                <div>
+                    <h3>Administrative Assistant — IT Services</h3>
+                    <p class="org">Brain Institute, Federal University of Rio Grande do Norte (UFRN)</p>
+                    <ul class="points">
+                        <li>Supported neuroscience research on octopus sleep behavior, co-authoring the resulting
+                            <em>iScience</em> article (2021).
+                        </li>
+                        <li>Applied machine learning to identify predictors of clinical outcomes in natural-medicine
+                            treatment of depression.</li>
+                        <li>Provided programming and data-analysis consultancy to neuroscience graduate students,
+                            covering data processing, quantitative analysis and code troubleshooting.</li>
+                    </ul>
+                    <p class="note">On leave from September 2023 to October 2024 during the Institut Curie postdoc.
+                    </p>
+                </div>
+            </article>
+
+            <article class="entry row">
+                <div class="meta">
+                    <span class="when">Sep 2011 – Apr 2016</span>
+                    <span class="where">Rio Grande do Norte, Brazil</span>
+                </div>
+                <div>
+                    <h3>Administrative Assistant</h3>
+                    <p class="org">Federal Institute of Rio Grande do Norte (IFRN)</p>
+                    <p>Academic support, maintenance and warehouse management across the Ipanguaçu, Currais Novos
+                        and Canguaretama campuses; collaborated on an AI research project and helped organize the
+                        IX Scientific Research Congress (CONGIC).</p>
+                </div>
+            </article>
+        </section>
+
+        <section aria-labelledby="education">
+            <h2 id="education">Education</h2>
+
+            <article class="entry row">
+                <div class="meta">
+                    <span class="when">2017 – 2021</span>
+                    <span class="where">Natal, Brazil</span>
+                </div>
+                <div>
+                    <h3>PhD in Bioinformatics</h3>
+                    <p class="org">Federal University of Rio Grande do Norte (UFRN)</p>
+                    <p class="note">Thesis: <span lang="pt">Seleção de características de sequências para resolução
+                            de perguntas biológicas ligadas à análise de variantes e ao desenvolvimento de siRNAs
+                            <span class="nw">anti-SARS-CoV-2</span></span>.</p>
+                    <ul class="points">
+                        <li>Developed machine learning models for variant pathogenicity prediction and metagenomics
+                            studies.</li>
+                        <li>Built a small interfering RNA (siRNA) database to support new therapies against <span
+                                class="nw">COVID-19</span>.
+                        </li>
+                        <li>Developed and tested computational pipelines with Python, Linux and HPC: <span
+                                class="nw">SARS-CoV-2</span> genome
+                            assembly (PipeCoV), <i>Chromobacterium violaceum</i> plasmid assembly, and an automated
+                            exome variant-characterization pipeline used in a 2022 gastric cancer study.</li>
+                        <li>Contributed to petroleum-well metagenomics and non-coding RNA identification in the
+                            <i>Arapaima gigas</i> genome; supported bioinformatics training courses.
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="entry row">
+                <div class="meta">
+                    <span class="when">2013 – 2017</span>
+                    <span class="where">Natal, Brazil</span>
+                </div>
+                <div>
+                    <h3>B.Sc. in Information Technology</h3>
+                    <p class="org">Federal University of Rio Grande do Norte (UFRN)</p>
+                    <ul class="points">
+                        <li>Research on clustering and metaheuristics, published at IJCNN 2015, ICANN 2016 and
+                            BRACIS 2016.</li>
+                        <li>Took part in programming competitions and Python and free-software community events.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="entry row">
+                <div class="meta">
+                    <span class="when">2007 – 2010</span>
+                    <span class="where">Currais Novos, Brazil</span>
+                </div>
+                <div>
+                    <h3>Technician in Informatics</h3>
+                    <p class="org">Federal Institute of Rio Grande do Norte (IFRN)</p>
+                </div>
+            </article>
+        </section>
+
+        <section aria-labelledby="publications">
+            <h2 id="publications">Selected Publications</h2>
+            <p class="metrics row">
+                <span></span>
+                <span><strong>262</strong> citations · h-index <strong>8</strong> · i10-index <strong>7</strong>
+                    (Google Scholar, December 2026). Full list on
+                    <a href="https://scholar.google.com/citations?user=U_cVXTAAAAAJ">Google Scholar</a> and
+                    <a href="https://orcid.org/0000-0002-3407-218X">ORCID</a>.</span>
+            </p>
+            <ol class="list">
+                <li class="item row">
+                    <div class="meta"><span class="when">2025</span></div>
+                    <div>
+                        <span class="title">DTreePred: an online viewer based on machine learning for pathogenicity
+                            prediction of genomic variants</span>
+                        <span class="authors">Gomes DHF, <strong>Medeiros IG</strong>, Petta TB, Stransky B, de Souza
+                            JES</span>
+                        <span class="venue"><em>BMC Bioinformatics</em> 26, 101 ·
+                            <a
+                                href="https://doi.org/10.1186/s12859-025-06113-4">doi:10.1186/s12859-025-06113-4</a></span>
+                    </div>
+                </li>
+                <li class="item row">
+                    <div class="meta"><span class="when">2022</span></div>
+                    <div>
+                        <span class="title">PipeCoV: a pipeline for <span class="nw">SARS-CoV-2</span> genome assembly,
+                            annotation and
+                            variant identification</span>
+                        <span class="authors">Oliveira RRM, Negri TC, Nunes G, <strong>Medeiros I</strong>, Araújo G,
+                            de Oliveira Silva F, de Souza JES, Alves R, Oliveira G</span>
+                        <span class="venue"><em>PeerJ</em> 10, e13300 ·
+                            <a href="https://doi.org/10.7717/peerj.13300">doi:10.7717/peerj.13300</a></span>
+                    </div>
+                </li>
+                <li class="item row">
+                    <div class="meta"><span class="when">2021</span></div>
+                    <div>
+                        <span class="title">A small interfering RNA (siRNA) database for <span
+                                class="nw">SARS-CoV-2</span></span>
+                        <span class="authors"><strong>Medeiros IG</strong>, Khayat AS, Stransky B, Santos S,
+                            Assumpção P, de Souza JES</span>
+                        <span class="venue"><em>Scientific Reports</em> 11, 8849 ·
+                            <a
+                                href="https://doi.org/10.1038/s41598-021-88310-8">doi:10.1038/s41598-021-88310-8</a></span>
+                    </div>
+                </li>
+                <li class="item row">
+                    <div class="meta"><span class="when">2021</span></div>
+                    <div>
+                        <span class="title">Cyclic alternation of quiet and active sleep states in the octopus</span>
+                        <span class="authors">Medeiros SLS, de Paiva MMM, Lopes PH, Blanco W, de Lima FD, de Oliveira
+                            JBC, <strong>Medeiros IG</strong>, Sequerra EB, de Souza S, Leite TS, Ribeiro S</span>
+                        <span class="venue"><em>iScience</em> 24(4), 102223 ·
+                            <a
+                                href="https://doi.org/10.1016/j.isci.2021.102223">doi:10.1016/j.isci.2021.102223</a></span>
+                    </div>
+                </li>
+                <li class="item row">
+                    <div class="meta"><span class="when">2020</span></div>
+                    <div>
+                        <span class="title">A decision tree to improve identification of pathogenic mutations in
+                            clinical practice</span>
+                        <span class="authors">do Nascimento PM, <strong>Medeiros IG</strong>, Falcão RM, Stransky B,
+                            de Souza JES</span>
+                        <span class="venue"><em>BMC Medical Informatics and Decision Making</em> 20, 52 ·
+                            <a href="https://doi.org/10.1186/s12911-020-1060-0">doi:10.1186/s12911-020-1060-0</a></span>
+                    </div>
+                </li>
+                <li class="item row">
+                    <div class="meta"><span class="when">2015</span></div>
+                    <div>
+                        <span class="title">Applying the Coral Reefs Optimization algorithm to clustering
+                            problems</span>
+                        <span class="authors"><strong>Medeiros IG</strong>, Xavier-Júnior JC, Canuto AMP</span>
+                        <span class="venue"><em>International Joint Conference on Neural Networks (IJCNN)</em>, 1–8 ·
+                            <a
+                                href="https://doi.org/10.1109/IJCNN.2015.7280845">doi:10.1109/IJCNN.2015.7280845</a></span>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section aria-labelledby="talks">
+            <h2 id="talks">Talks</h2>
+            <ul class="list">
+                <li class="item row">
+                    <div class="meta"><span class="when">2024</span></div>
+                    <div>
+                        <span class="title">Unveiling new maps of biology with Squidpy</span>
+                        <span class="venue">PyData Paris 2024 ·
+                            <a href="https://www.youtube.com/watch?v=qsYHuNcitzA">Video</a></span>
+                    </div>
+                </li>
+                <li class="item row">
+                    <div class="meta"><span class="when">2021</span></div>
+                    <div>
+                        <span class="title" lang="pt">Overhauling em IA: otimizando parâmetros de modelos de machine
+                            learning</span>
+                        <span class="translation">Overhauling in AI: optimizing machine learning model
+                            parameters</span>
+                        <span class="venue">Python Brasil 2021 · in Portuguese ·
+                            <a href="https://www.youtube.com/watch?v=Mck9BYLOfY4">Video</a></span>
+                    </div>
+                </li>
+                <li class="item row">
+                    <div class="meta"><span class="when">2018</span></div>
+                    <div>
+                        <span class="title" lang="pt">Como hackear a biologia com Python</span>
+                        <span class="translation">How to hack biology with Python</span>
+                        <span class="venue">Python Brasil 2018 · in Portuguese ·
+                            <a href="https://www.youtube.com/watch?v=vzJXoaqopPc">Video</a></span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="languages">
+            <h2 id="languages">Languages</h2>
+            <dl class="defs">
+                <div class="row">
+                    <dt>Portuguese</dt>
+                    <dd>Native</dd>
+                </div>
+                <div class="row">
+                    <dt>English</dt>
+                    <dd>Fluent</dd>
+                </div>
+                <div class="row">
+                    <dt>French</dt>
+                    <dd>Basic</dd>
+                </div>
+            </dl>
+        </section>
+
+        <footer class="footer">Last updated December 2026</footer>
+    </main>
+</body>
+
+</html>
